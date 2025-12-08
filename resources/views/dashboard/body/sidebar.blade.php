@@ -97,15 +97,6 @@
 
                 <hr>
 
-                @if (auth()->user()->can('employee.menu'))
-                <li class="{{ Request::is('employees*') ? 'active' : '' }}">
-                    <a href="{{ route('employees.index') }}" class="svg-icon">
-                        <i class="fa-solid fa-users"></i>
-                        <span class="ml-3">Employees</span>
-                    </a>
-                </li>
-                @endif
-
                 @if (auth()->user()->can('customer.menu'))
                 <li class="{{ Request::is('customers*') ? 'active' : '' }}">
                     <a href="{{ route('customers.index') }}" class="svg-icon">
@@ -123,68 +114,6 @@
                     </a>
                 </li>
                 @endif
-
-                @if (auth()->user()->can('salary.menu'))
-                <li>
-                    <a href="#advance-salary" class="collapsed" data-toggle="collapse" aria-expanded="false">
-                    <i class="fa-solid fa-cash-register"></i>
-                        <span class="ml-3">Salary</span>
-                        <svg class="svg-icon iq-arrow-right arrow-active" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="10 15 15 20 20 15"></polyline><path d="M4 4h7a4 4 0 0 1 4 4v12"></path>
-                        </svg>
-                    </a>
-                    <ul id="advance-salary" class="iq-submenu collapse" data-parent="#iq-sidebar-toggle" style="">
-
-                        <li class="{{ Request::is(['advance-salary', 'advance-salary/*/edit']) ? 'active' : '' }}">
-                            <a href="{{ route('advance-salary.index') }}">
-                                <i class="fa-solid fa-arrow-right"></i><span>All Advance Salary</span>
-                            </a>
-                        </li>
-                        <li class="{{ Request::is('advance-salary/create*') ? 'active' : '' }}">
-                            <a href="{{ route('advance-salary.create') }}">
-                                <i class="fa-solid fa-arrow-right"></i><span>Create Advance Salary</span>
-                            </a>
-                        </li>
-                        <li class="{{ Request::is('pay-salary') ? 'active' : '' }}">
-                            <a href="{{ route('pay-salary.index') }}">
-                                <i class="fa-solid fa-arrow-right"></i><span>Pay Salary</span>
-                            </a>
-                        </li>
-                        <li class="{{ Request::is('pay-salary/history*') ? 'active' : '' }}">
-                            <a href="{{ route('pay-salary.payHistory') }}">
-                                <i class="fa-solid fa-arrow-right"></i><span>History Pay Salary</span>
-                            </a>
-                        </li>
-                    </ul>
-                </li>
-                @endif
-
-                @if (auth()->user()->can('attendence.menu'))
-                <li>
-                    <a href="#attendence" class="collapsed" data-toggle="collapse" aria-expanded="false">
-                        <i class="fa-solid fa-calendar-days"></i>
-                        <span class="ml-3">Attendence</span>
-                        <svg class="svg-icon iq-arrow-right arrow-active" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="10 15 15 20 20 15"></polyline><path d="M4 4h7a4 4 0 0 1 4 4v12"></path>
-                        </svg>
-                    </a>
-                    <ul id="attendence" class="iq-submenu collapse" data-parent="#iq-sidebar-toggle" style="">
-
-                        <li class="{{ Request::is(['employee/attendence']) ? 'active' : '' }}">
-                            <a href="{{ route('attendence.index') }}">
-                                <i class="fa-solid fa-arrow-right"></i><span>All Attedence</span>
-                            </a>
-                        </li>
-                        <li class="{{ Request::is('employee/attendence/*') ? 'active' : '' }}">
-                            <a href="{{ route('attendence.create') }}">
-                                <i class="fa-solid fa-arrow-right"></i><span>Create Attendence</span>
-                            </a>
-                        </li>
-                    </ul>
-                </li>
-                @endif
-
-                <hr>
 
 
                 @if (auth()->user()->can('roles.menu'))
